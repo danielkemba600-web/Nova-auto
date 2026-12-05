@@ -14,24 +14,27 @@ document.querySelector('#fermeture-dormulaire').onclick = () =>{
     document.querySelector('.dormulaire-conteneur').classList.remove('active');
 }
 
-document.querySelectorAll('.service-details').forEach(button => {
-    button.onclick = (event) => {
-        event.preventDefault();
+document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('.service-details');
+    if (!button) return;
 
-        let details = button.parentElement.querySelector('.service-extra');
+    event.preventDefault();
+    event.stopPropagation();
 
-        if (!details) {
-            details = document.createElement('p');
-            details.className = 'service-extra';
-            details.textContent = button.dataset.detail;
-            button.before(details);
-        } else {
-            details.hidden = !details.hidden;
-        }
+    let details = button.parentElement.querySelector('.service-extra');
 
-        button.textContent = details.hidden ? 'Voir plus' : 'Voir moins';
-    };
-});
+    if (!details) {
+        details = document.createElement('p');
+        details.className = 'service-extra';
+        details.textContent = button.dataset.detail;
+        button.before(details);
+    } else {
+        details.hidden = !details.hidden;
+    }
+
+    button.textContent = details.hidden ? 'Voir plus' : 'Voir moins';
+}, true);
 
 const contactForm = document.querySelector('#contact-whatsapp');
 
@@ -48,10 +51,12 @@ if (contactForm) {
 }
 
 document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
     const discoverButton = event.target.closest('.vehicules-slider .swiper-slide a.boutton, .featured-slider .swiper-slide a.boutton');
     if (!discoverButton) return;
 
     event.preventDefault();
+    event.stopPropagation();
 
     const card = discoverButton.closest('.swiper-slide');
     const title = card.querySelector('h3')?.textContent.trim() || 'V\u00e9hicule';
@@ -110,7 +115,7 @@ document.addEventListener('click', event => {
 
     modal.querySelector('.vehicule-modal-contact').href = discoverButton.href;
     modal.classList.add('active');
-});
+}, true);
 
 
 window.onscroll = () =>{ 
