@@ -255,12 +255,105 @@ const traductionsSite = {
     }
 };
 
-const textesDevis = {
-    en: {'Demander un devis': 'Request a quote'},
-    es: {'Demander un devis': 'Solicitar un presupuesto'},
-    ln: {'Demander un devis': 'Senga motuya'},
-    sw: {'Demander un devis': 'Omba bei'},
-    ar: {'Demander un devis': 'اطلب عرض سعر'}
+const textesAvis = {
+    en: {'Demander un avis': 'Request advice'},
+    es: {'Demander un avis': 'Solicitar asesoramiento'},
+    ln: {'Demander un avis': 'Senga toli'},
+    sw: {'Demander un avis': 'Omba ushauri'},
+    ar: {'Demander un avis': 'اطلب المشورة'}
+};
+
+const contenuTutoriel = {
+    fr: {
+        bouton: 'Tuto', titre: 'Comment utiliser Nova Auto', fermer: 'Fermer le tutoriel',
+        precedent: 'Précédent', suivant: 'Suivant', terminer: 'Terminer',
+        progression: (etape, total) => `Étape ${etape} sur ${total}`,
+        etapes: {
+            navigation: 'Utilisez le menu en haut pour parcourir les rubriques du site.',
+            preferences: 'Choisissez votre langue et basculez entre le mode clair et le mode sombre.',
+            filtres: 'Recherchez un modèle ou choisissez une catégorie pour filtrer les véhicules.',
+            vehicules: 'Parcourez les modèles, leurs prix et leurs caractéristiques.',
+            avisWhatsApp: 'Cliquez ici pour demander conseil sur ce véhicule via WhatsApp.',
+            services: 'Découvrez les services proposés par Nova Auto.',
+            evaluations: 'Parcourez le carrousel pour lire les évaluations des clients.',
+            contact: 'Utilisez le formulaire pour contacter l’équipe Nova Auto.'
+        }
+    },
+    en: {
+        bouton: 'Tutorial', titre: 'How to use Nova Auto', fermer: 'Close tutorial',
+        precedent: 'Previous', suivant: 'Next', terminer: 'Finish',
+        progression: (step, total) => `Step ${step} of ${total}`,
+        etapes: {
+            navigation: 'Use the menu at the top to browse the site sections.',
+            preferences: 'Choose a language and switch between light and dark mode.',
+            filtres: 'Search for a model or choose a category to filter vehicles.',
+            vehicules: 'Browse vehicle models, prices, and features.',
+            avisWhatsApp: 'Click here to ask Nova Auto about this vehicle on WhatsApp.',
+            services: 'Explore the services offered by Nova Auto.',
+            evaluations: 'Browse the carousel to read customer reviews.',
+            contact: 'Use the form to contact the Nova Auto team.'
+        }
+    },
+    es: {
+        bouton: 'Tutorial', titre: 'Cómo usar Nova Auto', fermer: 'Cerrar tutorial',
+        precedent: 'Anterior', suivant: 'Siguiente', terminer: 'Finalizar',
+        progression: (etapa, total) => `Paso ${etapa} de ${total}`,
+        etapes: {
+            navigation: 'Usa el menú superior para recorrer las secciones del sitio.',
+            preferences: 'Elige un idioma y cambia entre el modo claro y oscuro.',
+            filtres: 'Busca un modelo o elige una categoría para filtrar los vehículos.',
+            vehicules: 'Explora los modelos, sus precios y características.',
+            avisWhatsApp: 'Haz clic aquí para consultar a Nova Auto sobre este vehículo por WhatsApp.',
+            services: 'Descubre los servicios que ofrece Nova Auto.',
+            evaluations: 'Desplázate por el carrusel para leer las opiniones de los clientes.',
+            contact: 'Usa el formulario para contactar con el equipo de Nova Auto.'
+        }
+    },
+    ln: {
+        bouton: 'Tuto', titre: 'Ndenge ya kosalela Nova Auto', fermer: 'Kanga tuto',
+        precedent: 'Oyo eleki', suivant: 'Oyo elandi', terminer: 'Silisa',
+        progression: (etape, total) => `Etape ${etape} na ${total}`,
+        etapes: {
+            navigation: 'Salela menu ya likolo mpo na kotala biteni ya site.',
+            preferences: 'Pona lokota na yo mpe bongola lolenge ya pole to ya molili.',
+            filtres: 'Luka motuka na kombo na yango to pona lolenge ya mituka.',
+            vehicules: 'Tala mituka, ntalo mpe makambo na yango.',
+            avisWhatsApp: 'Finá awa mpo na kosenga toli ya Nova Auto na WhatsApp mpo na motuka oyo.',
+            services: 'Tala misala oyo Nova Auto epesaka.',
+            evaluations: 'Tala carrousel mpo na kotanga makanisi ya bakiliya.',
+            contact: 'Salela form mpo na kotindela ekipi ya Nova Auto nsango.'
+        }
+    },
+    sw: {
+        bouton: 'Mafunzo', titre: 'Jinsi ya kutumia Nova Auto', fermer: 'Funga mafunzo',
+        precedent: 'Iliyotangulia', suivant: 'Inayofuata', terminer: 'Maliza',
+        progression: (hatua, jumla) => `Hatua ya ${hatua} kati ya ${jumla}`,
+        etapes: {
+            navigation: 'Tumia menyu ya juu kuvinjari sehemu za tovuti.',
+            preferences: 'Chagua lugha na ubadilishe kati ya hali ya mwanga na giza.',
+            filtres: 'Tafuta modeli au chagua aina ili kuchuja magari.',
+            vehicules: 'Vinjari magari, bei zake na vipengele vyake.',
+            avisWhatsApp: 'Bofya hapa kuuliza Nova Auto kuhusu gari hili kupitia WhatsApp.',
+            services: 'Gundua huduma zinazotolewa na Nova Auto.',
+            evaluations: 'Vinjari sehemu hii ili kusoma maoni ya wateja.',
+            contact: 'Tumia fomu kuwasiliana na timu ya Nova Auto.'
+        }
+    },
+    ar: {
+        bouton: 'دليل', titre: 'كيفية استخدام نوفا أوتو', fermer: 'إغلاق الدليل',
+        precedent: 'السابق', suivant: 'التالي', terminer: 'إنهاء',
+        progression: (step, total) => `الخطوة ${step} من ${total}`,
+        etapes: {
+            navigation: 'استخدم القائمة في الأعلى للتنقل بين أقسام الموقع.',
+            preferences: 'اختر اللغة وبدّل بين الوضع الفاتح والداكن.',
+            filtres: 'ابحث عن طراز أو اختر فئة لتصفية السيارات.',
+            vehicules: 'تصفح السيارات وأسعارها ومواصفاتها.',
+            avisWhatsApp: 'اضغط هنا لطلب نصيحة من نوفا أوتو حول هذه السيارة عبر واتساب.',
+            services: 'اكتشف الخدمات التي تقدمها نوفا أوتو.',
+            evaluations: 'تصفح الشريط لقراءة آراء العملاء.',
+            contact: 'استخدم النموذج للتواصل مع فريق نوفا أوتو.'
+        }
+    }
 };
 
 const nomsLangues = {
@@ -275,6 +368,133 @@ const languesDisponibles = Object.keys(nomsLangues);
 const textesOriginaux = new WeakMap();
 const attributsOriginaux = new WeakMap();
 let langueActuelle = 'fr';
+
+const textesConnexionDemo = {
+    fr: {
+        formTitle: 'Connexion', signIn: 'Connexion', connected: 'Connecté (démo)',
+        signInLabel: 'Ouvrir la connexion',
+        connectedLabel: 'Connecté — session locale de démonstration',
+        welcomeTitle: 'Bienvenue !',
+        demoNote: 'Mode démo : aucun compte n’est vérifié et votre mot de passe n’est ni envoyé ni enregistré.',
+        welcomeMessage: 'Votre session de démonstration est active sur cet onglet. Aucune authentification réelle n’a eu lieu.',
+        signOut: 'Se déconnecter'
+    },
+    en: {
+        formTitle: 'Sign in', signIn: 'Sign in', connected: 'Signed in (demo)',
+        signInLabel: 'Open sign-in',
+        connectedLabel: 'Signed in — local demo session',
+        welcomeTitle: 'Welcome!',
+        demoNote: 'Demo mode: no account is verified, and your password is neither sent nor stored.',
+        welcomeMessage: 'Your demo session is active in this tab. No real authentication took place.',
+        signOut: 'Sign out'
+    },
+    es: {
+        formTitle: 'Iniciar sesión', signIn: 'Iniciar sesión', connected: 'Conectado (demo)',
+        signInLabel: 'Abrir inicio de sesión',
+        connectedLabel: 'Conectado — sesión local de demostración',
+        welcomeTitle: '¡Bienvenido!',
+        demoNote: 'Modo de demostración: no se verifica ninguna cuenta y tu contraseña no se envía ni se guarda.',
+        welcomeMessage: 'Tu sesión de demostración está activa en esta pestaña. No se realizó una autenticación real.',
+        signOut: 'Cerrar sesión'
+    },
+    ln: {
+        formTitle: 'Kota', signIn: 'Kota', connected: 'Okoti (demo)',
+        signInLabel: 'Fungola esika ya kokota',
+        connectedLabel: 'Okoti — session ya komeka na masini oyo',
+        welcomeTitle: 'Boyei malamu!',
+        demoNote: 'Lolenge ya komeka: compte etalelami te mpe mot de passe na yo etindami to ebombami te.',
+        welcomeMessage: 'Session ya komeka ezali polele na onglet oyo. Authentification ya solo esalemi te.',
+        signOut: 'Bima'
+    },
+    sw: {
+        formTitle: 'Ingia', signIn: 'Ingia', connected: 'Umeingia (demo)',
+        signInLabel: 'Fungua kuingia',
+        connectedLabel: 'Umeingia — kipindi cha majaribio cha ndani',
+        welcomeTitle: 'Karibu!',
+        demoNote: 'Hali ya majaribio: akaunti haithibitishwi, na nenosiri lako halitumwi wala kuhifadhiwa.',
+        welcomeMessage: 'Kipindi chako cha majaribio kinaendelea kwenye kichupo hiki. Uthibitishaji halisi haujafanyika.',
+        signOut: 'Toka'
+    },
+    ar: {
+        formTitle: 'تسجيل الدخول', signIn: 'دخول', connected: 'متصل (تجريبي)',
+        signInLabel: 'فتح تسجيل الدخول',
+        connectedLabel: 'متصل — جلسة تجريبية محلية',
+        welcomeTitle: 'مرحبًا!',
+        demoNote: 'وضع تجريبي: لا يتم التحقق من الحساب ولا يتم إرسال كلمة المرور أو حفظها.',
+        welcomeMessage: 'جلستك التجريبية نشطة في علامة التبويب هذه. لم تتم مصادقة حقيقية.',
+        signOut: 'تسجيل الخروج'
+    }
+};
+const CLE_SESSION_DEMO = 'nova-auto-session-demo';
+let sessionDemoActive = lireSessionDemo();
+
+function lireSessionDemo() {
+    try {
+        return sessionStorage.getItem(CLE_SESSION_DEMO) === 'active';
+    } catch (erreur) {
+        console.warn('Impossible de lire la session de démonstration.', erreur);
+        return false;
+    }
+}
+
+function enregistrerSessionDemo() {
+    try {
+        sessionStorage.setItem(CLE_SESSION_DEMO, 'active');
+    } catch (erreur) {
+        console.warn('Impossible d’enregistrer la session de démonstration.', erreur);
+    }
+}
+
+function supprimerSessionDemo() {
+    try {
+        sessionStorage.removeItem(CLE_SESSION_DEMO);
+    } catch (erreur) {
+        console.warn('Impossible de supprimer la session de démonstration.', erreur);
+    }
+}
+
+function mettreAJourEtatConnexion() {
+    const textes = textesConnexionDemo[langueActuelle] || textesConnexionDemo.fr;
+    const boutonConnexion = document.querySelector('#connexion-boutton .boutton');
+    const iconeConnexion = document.querySelector('#connexion-boutton i');
+
+    if (boutonConnexion) {
+        boutonConnexion.textContent = sessionDemoActive ? textes.connected : textes.signIn;
+        boutonConnexion.setAttribute('aria-label', sessionDemoActive ? textes.connectedLabel : textes.signInLabel);
+        boutonConnexion.title = sessionDemoActive ? textes.connectedLabel : textes.signInLabel;
+    }
+    if (iconeConnexion) {
+        iconeConnexion.className = sessionDemoActive ? 'fas fa-user-check' : 'far fa-user';
+        iconeConnexion.setAttribute('aria-label', sessionDemoActive ? textes.connectedLabel : textes.signInLabel);
+    }
+    document.querySelector('#connexion-boutton')?.classList.toggle('session-active', sessionDemoActive);
+
+    const formulaire = document.querySelector('.dormulaire-conteneur form');
+    if (!formulaire) {
+        return;
+    }
+
+    formulaire.classList.toggle('session-active', sessionDemoActive);
+    const titre = formulaire.querySelector('h3');
+    const note = formulaire.querySelector('.notice-connexion-demo');
+    const message = formulaire.querySelector('.message-connexion');
+    const boutonDeconnexion = formulaire.querySelector('.deconnexion-session');
+    if (titre) {
+        titre.textContent = sessionDemoActive ? textes.welcomeTitle : textes.formTitle;
+    }
+    if (note) {
+        note.textContent = textes.demoNote;
+        note.hidden = sessionDemoActive;
+    }
+    if (message) {
+        message.textContent = textes.welcomeMessage;
+        message.hidden = !sessionDemoActive;
+    }
+    if (boutonDeconnexion) {
+        boutonDeconnexion.textContent = textes.signOut;
+        boutonDeconnexion.hidden = !sessionDemoActive;
+    }
+}
 
 function lirePreference(cle, valeurParDefaut) {
     try {
@@ -297,7 +517,7 @@ function traduirePage(langue) {
     langueActuelle = langue;
     const dictionnaire = {
         ...(traductionsSite[langue] || {}),
-        ...(textesDevis[langue] || {})
+        ...(textesAvis[langue] || {})
     };
     document.documentElement.lang = langue;
     document.documentElement.dir = langue === 'ar' ? 'rtl' : 'ltr';
@@ -377,7 +597,14 @@ function traduirePage(langue) {
             ? dictionnaire['Aucun véhicule ne correspond à votre recherche.'] || 'Aucun véhicule ne correspond à votre recherche.'
             : texteResultatsVehicules(nombre);
     }
+    const boutonTutoriel = document.querySelector('.bouton-tuto');
+    if (boutonTutoriel) {
+        const textes = contenuTutoriel[langue] || contenuTutoriel.fr;
+        boutonTutoriel.textContent = textes.bouton;
+        boutonTutoriel.setAttribute('aria-label', textes.bouton);
+    }
     mettreAJourBoutonTheme();
+    mettreAJourEtatConnexion();
     enregistrerPreference('nova-auto-langue', langue);
 }
 
@@ -439,7 +666,11 @@ function initialiserPreferencesSite() {
     boutonTheme.type = 'button';
     boutonTheme.className = 'preference-theme';
     boutonTheme.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i><span></span>';
-    preferences.append(selecteurLangue, boutonTheme);
+    const boutonTutoriel = document.createElement('button');
+    boutonTutoriel.type = 'button';
+    boutonTutoriel.className = 'bouton-tuto';
+    boutonTutoriel.textContent = 'Tuto';
+    preferences.append(selecteurLangue, boutonTheme, boutonTutoriel);
     entete.insertBefore(preferences, boutonConnexion);
 
     const langueEnregistree = lirePreference('nova-auto-langue', 'fr');
@@ -462,37 +693,226 @@ function initialiserPreferencesSite() {
 
 initialiserPreferencesSite();
 
+function initialiserTutoriel() {
+    const bouton = document.querySelector('.bouton-tuto');
+    if (!bouton) {
+        return;
+    }
+
+    const tutoriel = document.createElement('div');
+    tutoriel.className = 'tuto-overlay';
+    tutoriel.hidden = true;
+    tutoriel.setAttribute('aria-hidden', 'true');
+    tutoriel.innerHTML = `
+        <div class="tuto-fond" aria-hidden="true"></div>
+        <section class="tuto-panneau" role="dialog" aria-modal="true" aria-labelledby="titre-tuto" aria-describedby="description-tuto">
+            <button type="button" class="tuto-fermer" aria-label="Fermer le tutoriel">&times;</button>
+            <p class="tuto-progression"></p>
+            <h2 id="titre-tuto"></h2>
+            <p id="description-tuto" aria-live="polite"></p>
+            <div class="tuto-actions">
+                <button type="button" class="tuto-precedent"></button>
+                <button type="button" class="boutton tuto-suivant"></button>
+            </div>
+        </section>`;
+    document.body.appendChild(tutoriel);
+
+    const definitions = [
+        {selecteur: '.header', cle: 'navigation'},
+        {selecteur: '.site-preferences', cle: 'preferences'},
+        {selecteur: '.vehicules-filtres', cle: 'filtres'},
+        {selecteur: '.vehicules-slider .swiper-slide-active, .featured-slider .swiper-slide-active', cle: 'vehicules'},
+        {selecteur: '.bouton-demande-avis', cle: 'avisWhatsApp'},
+        {selecteur: '.services .box-conteneur .box', cle: 'services'},
+        {selecteur: '.review-slider .swiper-slide-active', cle: 'evaluations'},
+        {selecteur: '.contact .row form', cle: 'contact'}
+    ];
+
+    const progression = tutoriel.querySelector('.tuto-progression');
+    const titre = tutoriel.querySelector('#titre-tuto');
+    const description = tutoriel.querySelector('#description-tuto');
+    const boutonFermer = tutoriel.querySelector('.tuto-fermer');
+    const boutonPrecedent = tutoriel.querySelector('.tuto-precedent');
+    const boutonSuivant = tutoriel.querySelector('.tuto-suivant');
+    let etapes = [];
+    let indexEtape = 0;
+    let cibleMiseEnAvant = null;
+    let cadreMisEnAvant = null;
+    let elementAvantOuverture = null;
+
+    const retirerMiseEnAvant = () => {
+        cibleMiseEnAvant?.classList.remove('tuto-cible', 'tuto-positionne');
+        cadreMisEnAvant?.classList.remove('tuto-eleve');
+        cibleMiseEnAvant = null;
+        cadreMisEnAvant = null;
+    };
+
+    const afficherEtape = () => {
+        retirerMiseEnAvant();
+        const etape = etapes[indexEtape];
+        const textes = contenuTutoriel[langueActuelle] || contenuTutoriel.fr;
+        const cible = etape.element;
+        const cadre = cible.closest('.header, .swiper') || cible;
+
+        cible.scrollIntoView({behavior: 'smooth', block: 'center'});
+        cadre.classList.add('tuto-eleve');
+        cible.classList.add('tuto-cible');
+        if (getComputedStyle(cible).position === 'static') {
+            cible.classList.add('tuto-positionne');
+        }
+        cibleMiseEnAvant = cible;
+        cadreMisEnAvant = cadre;
+
+        progression.textContent = textes.progression(indexEtape + 1, etapes.length);
+        titre.textContent = textes.titre;
+        description.textContent = textes.etapes[etape.cle];
+        boutonFermer.setAttribute('aria-label', textes.fermer);
+        boutonPrecedent.textContent = textes.precedent;
+        boutonPrecedent.disabled = indexEtape === 0;
+        boutonSuivant.textContent = indexEtape === etapes.length - 1 ? textes.terminer : textes.suivant;
+    };
+
+    const fermer = () => {
+        retirerMiseEnAvant();
+        tutoriel.classList.remove('visible');
+        tutoriel.hidden = true;
+        tutoriel.setAttribute('aria-hidden', 'true');
+        if (elementAvantOuverture instanceof HTMLElement && elementAvantOuverture.isConnected) {
+            elementAvantOuverture.focus();
+        }
+    };
+
+    bouton.addEventListener('click', () => {
+        etapes = definitions
+            .map(etape => ({
+                cle: etape.cle,
+                element: document.querySelector(etape.selecteur)
+            }))
+            .filter(etape => etape.element && etape.element.getClientRects().length > 0);
+
+        if (etapes.length === 0) {
+            return;
+        }
+
+        indexEtape = 0;
+        elementAvantOuverture = document.activeElement;
+        tutoriel.hidden = false;
+        tutoriel.setAttribute('aria-hidden', 'false');
+        afficherEtape();
+        requestAnimationFrame(() => tutoriel.classList.add('visible'));
+        boutonFermer.focus();
+    });
+
+    boutonFermer.addEventListener('click', fermer);
+    tutoriel.querySelector('.tuto-fond').addEventListener('click', fermer);
+    boutonPrecedent.addEventListener('click', () => {
+        if (indexEtape > 0) {
+            indexEtape -= 1;
+            afficherEtape();
+        }
+    });
+    boutonSuivant.addEventListener('click', () => {
+        if (indexEtape === etapes.length - 1) {
+            fermer();
+        } else {
+            indexEtape += 1;
+            afficherEtape();
+        }
+    });
+    document.addEventListener('keydown', event => {
+        if (tutoriel.hidden) {
+            return;
+        }
+        if (event.key === 'Escape') {
+            fermer();
+        } else if (event.key === 'ArrowRight' && indexEtape < etapes.length - 1) {
+            indexEtape += 1;
+            afficherEtape();
+        } else if (event.key === 'ArrowLeft' && indexEtape > 0) {
+            indexEtape -= 1;
+            afficherEtape();
+        }
+    });
+}
+
+initialiserTutoriel();
+
 menu.onclick = () =>{
     menu.classList.toggle('fa-times');
     navigation.classList.toggle('active');
 } 
 
-document.querySelector('#connexion-boutton').onclick = () =>{
-    document.querySelector('.dormulaire-conteneur').classList.toggle('active');
-}
+function initialiserConnexion() {
+    const boutonConteneur = document.querySelector('#connexion-boutton');
+    const fenetre = document.querySelector('.dormulaire-conteneur');
+    const formulaire = fenetre?.querySelector('form');
+    const champEmail = formulaire?.querySelector('input[type="email"]');
+    const champMotDePasse = formulaire?.querySelector('input[type="password"]');
+    const boutonFermer = document.querySelector('#fermeture-dormulaire');
+    const iconeConnexion = boutonConteneur?.querySelector('i');
 
-document.querySelector('#fermeture-dormulaire').onclick = () =>{
-    document.querySelector('.dormulaire-conteneur').classList.remove('active');
-}
+    if (!boutonConteneur || !fenetre || !formulaire || !champEmail || !champMotDePasse || !boutonFermer) {
+        console.error('Le formulaire de connexion est incomplet sur cette page.');
+        return;
+    }
 
-const formulaireConnexion = document.querySelector('.dormulaire-conteneur form');
+    champEmail.required = true;
+    champMotDePasse.required = true;
 
-if (formulaireConnexion) {
-    formulaireConnexion.addEventListener('submit', event => {
+    const note = document.createElement('p');
+    note.className = 'notice-connexion-demo';
+    note.setAttribute('role', 'note');
+    const message = document.createElement('p');
+    message.className = 'message-connexion';
+    message.setAttribute('role', 'status');
+    message.setAttribute('aria-live', 'polite');
+    message.hidden = true;
+    formulaire.querySelector('h3').insertAdjacentElement('afterend', note);
+    note.insertAdjacentElement('afterend', message);
+
+    const boutonDeconnexion = document.createElement('button');
+    boutonDeconnexion.className = 'boutton deconnexion-session';
+    boutonDeconnexion.type = 'button';
+    boutonDeconnexion.hidden = true;
+    formulaire.appendChild(boutonDeconnexion);
+
+    if (iconeConnexion) {
+        iconeConnexion.setAttribute('role', 'button');
+        iconeConnexion.setAttribute('tabindex', '0');
+    }
+
+    boutonConteneur.addEventListener('click', () => fenetre.classList.toggle('active'));
+    iconeConnexion?.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            fenetre.classList.toggle('active');
+        }
+    });
+    boutonFermer.addEventListener('click', () => fenetre.classList.remove('active'));
+    formulaire.addEventListener('submit', event => {
         event.preventDefault();
-
-        let messageConnexion = formulaireConnexion.querySelector('.message-connexion');
-        if (!messageConnexion) {
-            messageConnexion = document.createElement('p');
-            messageConnexion.className = 'message-connexion';
-            messageConnexion.setAttribute('role', 'status');
-            messageConnexion.setAttribute('aria-live', 'polite');
-            formulaireConnexion.querySelector('h3').insertAdjacentElement('afterend', messageConnexion);
+        if (!formulaire.checkValidity()) {
+            formulaire.reportValidity();
+            return;
         }
 
-        messageConnexion.textContent = 'Connexion indisponible : le service d’authentification n’est pas encore configuré.';
+        sessionDemoActive = true;
+        enregistrerSessionDemo();
+        champEmail.value = '';
+        champMotDePasse.value = '';
+        mettreAJourEtatConnexion();
     });
+    boutonDeconnexion.addEventListener('click', () => {
+        sessionDemoActive = false;
+        supprimerSessionDemo();
+        formulaire.reset();
+        mettreAJourEtatConnexion();
+    });
+
+    mettreAJourEtatConnexion();
 }
+
+initialiserConnexion();
 
 
 window.onscroll = () =>{ 
@@ -660,7 +1080,7 @@ var swiper = new Swiper (".review-slider", {
     },
 })
 
-function initialiserDemandesDevis() {
+function initialiserDemandesAvis() {
     const cartesVoitures = document.querySelectorAll(
         '.vehicules-slider .swiper-slide.box, .featured-slider .swiper-slide.box'
     );
@@ -669,27 +1089,22 @@ function initialiserDemandesDevis() {
     }
 
     cartesVoitures.forEach(carte => {
-        if (carte.querySelector('[data-demande-devis]')) {
+        if (carte.querySelector('[data-demande-avis]')) {
             return;
         }
 
+        carte.querySelector('a.boutton')?.remove();
         const nom = carte.querySelector('h3')?.textContent.trim() || 'un véhicule';
         const prix = carte.querySelector('.price')?.textContent.trim();
-        const message = `Bonjour Nova Auto, je souhaite obtenir un devis pour ${nom}${prix ? ` au prix affiché de ${prix}` : ''}. Merci.`;
-        const lienDevis = document.createElement('a');
-        lienDevis.className = 'boutton bouton-demande-devis';
-        lienDevis.dataset.demandeDevis = 'true';
-        lienDevis.href = `https://wa.me/243980019343?text=${encodeURIComponent(message)}`;
-        lienDevis.target = '_blank';
-        lienDevis.rel = 'noopener noreferrer';
-        lienDevis.textContent = 'Demander un devis';
-
-        const boutonDecouvrir = carte.querySelector('a.boutton');
-        if (boutonDecouvrir) {
-            boutonDecouvrir.insertAdjacentElement('afterend', lienDevis);
-        } else {
-            carte.appendChild(lienDevis);
-        }
+        const message = `Bonjour Nova Auto, j'aimerais avoir votre avis concernant le véhicule ${nom}${prix ? ` (prix affiché : ${prix})` : ''}. Merci.`;
+        const lienAvis = document.createElement('a');
+        lienAvis.className = 'boutton bouton-demande-avis';
+        lienAvis.dataset.demandeAvis = 'true';
+        lienAvis.href = `https://wa.me/243980019343?text=${encodeURIComponent(message)}`;
+        lienAvis.target = '_blank';
+        lienAvis.rel = 'noopener noreferrer';
+        lienAvis.textContent = 'Demander un avis';
+        carte.appendChild(lienAvis);
     });
 
     traduirePage(langueActuelle);
@@ -704,4 +1119,4 @@ function initialiserDemandesDevis() {
     });
 }
 
-initialiserDemandesDevis();
+initialiserDemandesAvis();

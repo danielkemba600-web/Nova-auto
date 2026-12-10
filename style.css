@@ -99,18 +99,27 @@ section{
     font-size: 2.5rem;
     color: var(--black);
     font-weight: bolder;
-
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .header .logo span{
     color:var(--yellow);
 }
 
+.header .navigation{
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: clamp(.4rem, .6vw, .7rem);
+}
+
 .header .navigation a{
-    font-size: 1.7rem;
-    margin-left: 1.5rem;
+    font-size: clamp(1.3rem, 1.1vw, 1.5rem);
+    margin-left: 0;
     color: var(--black);
     text-transform: none;
+    white-space: nowrap;
 }
 
 .header .navigation a:hover{
@@ -121,11 +130,30 @@ section{
     margin-top: 0;
 }
 
+#connexion-boutton{
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#connexion-boutton.session-active .boutton{
+    background: #198754;
+    color: #fff;
+}
+
+#connexion-boutton.session-active i{
+    color: #198754;
+}
+
 .header #connexion-boutton i{
     font-size: 2.5rem;
     color:var(--light-color);
     cursor: pointer;
     display: none;
+}
+
+.header #connexion-boutton.session-active i{
+    color: #198754;
 }
 
 
@@ -144,7 +172,8 @@ section{
 }
 
 .site-preferences select,
-.preference-theme{
+.preference-theme,
+.bouton-tuto{
     min-height: 3.8rem;
     padding: .6rem .9rem;
     border: var(--border);
@@ -167,6 +196,16 @@ section{
     cursor: pointer;
 }
 
+.bouton-tuto{
+    border-radius: .5rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bouton-tuto:hover{
+    background: var(--yellow);
+}
+
 .preference-theme:hover{
     background: var(--yellow);
 }
@@ -174,6 +213,132 @@ section{
 .site-preferences :focus-visible{
     outline: .2rem solid var(--yellow);
     outline-offset: .2rem;
+}
+
+.tuto-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2rem;
+    overflow-y: auto;
+    background: rgba(0,0,0,.72);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.tuto-overlay[hidden]{
+    display: none;
+}
+
+.tuto-fond{
+    position: absolute;
+    inset: 0;
+}
+
+.tuto-overlay.visible{
+    opacity: 1;
+}
+
+.tuto-panneau{
+    position: relative;
+    z-index: 2002;
+    flex: 0 1 54rem;
+    width: min(100%, 54rem);
+    padding: 2.5rem;
+    border-radius: .8rem;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+    color: var(--black);
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(2rem);
+    transition: transform .25s ease;
+}
+
+.tuto-overlay.visible .tuto-panneau{
+    transform: translateY(0);
+}
+
+.tuto-panneau h2{
+    margin: .5rem 3rem 1rem 0;
+    color: var(--black);
+    font-size: 2.2rem;
+}
+
+.tuto-panneau p{
+    color: var(--light-color);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-transform: none;
+}
+
+.tuto-panneau .tuto-progression{
+    color: var(--light-color);
+    font-size: 1.3rem;
+}
+
+.tuto-fermer{
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    padding: .3rem .8rem;
+    background: transparent;
+    color: var(--black);
+    cursor: pointer;
+    font-size: 2.8rem;
+}
+
+.tuto-actions{
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tuto-actions button{
+    min-height: 4rem;
+    padding: .7rem 1.4rem;
+    border-radius: .5rem;
+    background: var(--light-yellow);
+    color: var(--black);
+    cursor: pointer;
+    font-size: 1.4rem;
+    text-transform: none;
+}
+
+.tuto-actions .tuto-suivant{
+    background: var(--yellow);
+}
+
+.tuto-actions button:disabled{
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.tuto-eleve{
+    z-index: 2001 !important;
+    pointer-events: none !important;
+}
+
+.tuto-cible{
+    z-index: 2001 !important;
+    outline: .3rem solid var(--yellow) !important;
+    outline-offset: .4rem;
+    animation: tuto-pulse 1s ease-in-out infinite alternate;
+    pointer-events: none !important;
+}
+
+.tuto-cible.tuto-positionne{
+    position: relative !important;
+}
+
+@keyframes tuto-pulse{
+    from{ box-shadow: 0 0 0 .2rem rgba(249,216,6,.45); }
+    to{ box-shadow: 0 0 0 .6rem rgba(249,216,6,.8); }
 }
 
 body.dark-mode{
@@ -202,6 +367,28 @@ body.dark-mode .header .navigation{
     background: #22222e;
 }
 
+body.dark-mode .tuto-panneau{
+    background: #22222e;
+    color: #f2f2f5;
+}
+
+body.dark-mode .tuto-panneau h2,
+body.dark-mode .tuto-fermer{
+    color: #f2f2f5;
+}
+
+body.dark-mode .bouton-tuto:hover{
+    color: #130f40;
+}
+
+body.dark-mode .tuto-actions .tuto-suivant{
+    color: #130f40;
+}
+
+body.dark-mode #le-menus{
+    color: var(--yellow);
+}
+
 body.dark-mode .dormulaire-conteneur{
     background: rgba(15,15,24,.9);
 }
@@ -212,6 +399,16 @@ body.dark-mode .icons-conteneur{
 
 body.dark-mode .icons-conteneur .icons:hover{
     background: #101018;
+}
+
+body.dark-mode .icons-conteneur .icons i{
+    background: #393947;
+    color: var(--yellow);
+}
+
+body.dark-mode .icons-conteneur .icons:hover i,
+body.dark-mode .services .box-conteneur .box i{
+    color: #130f40;
 }
 
 body.dark-mode .dormulaire-conteneur form .box,
@@ -226,6 +423,20 @@ body.dark-mode .vehicules-categorie select{
 body.dark-mode .dormulaire-conteneur form .message-connexion{
     background: #393922;
     color: #fff;
+}
+
+body.dark-mode .dormulaire-conteneur form .notice-connexion-demo{
+    background: #393947;
+    color: #f2f2f5;
+}
+
+body.dark-mode #connexion-boutton.session-active .boutton{
+    background: #198754;
+    color: #fff;
+}
+
+body.dark-mode .header #connexion-boutton.session-active i{
+    color: #34d399;
 }
 
 body.dark-mode .about .heading,
@@ -271,7 +482,10 @@ body.dark-mode .newsletter p{
     background: #fff;
     border: var(--border);
     text-align: center; 
-    width: 40rem;
+    width: min(40rem, calc(100vw - 4rem));
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 
 }
 
@@ -326,6 +540,30 @@ body.dark-mode .newsletter p{
     line-height: 1.5;
     text-align: left;
     text-transform: none;
+}
+
+.dormulaire-conteneur form .notice-connexion-demo{
+    margin: .5rem 0 1rem;
+    padding: .8rem 1rem;
+    border-radius: .5rem;
+    background: var(--light-yellow);
+    color: var(--black);
+    font-size: 1.3rem;
+    line-height: 1.5;
+    text-align: left;
+    text-transform: none;
+}
+
+.dormulaire-conteneur form.session-active > :not(h3):not(.message-connexion):not(.deconnexion-session){
+    display: none;
+}
+
+.dormulaire-conteneur form .deconnexion-session[hidden]{
+    display: none;
+}
+
+.dormulaire-conteneur form .deconnexion-session{
+    margin-top: 1rem;
 }
 
 
@@ -1027,7 +1265,7 @@ section{
 }
 }
 
-@media(max-width:768px){
+@media(max-width:1240px){
     #le-menus{
     display: block;
 }
@@ -1046,6 +1284,10 @@ section{
    .header .navigation{
     position: absolute;
     top: 99%; left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     background: #fff;
     border-top: var(--border);
     clip-path:polygon(0 0, 100% 0, 100% 0, 0  0);
@@ -1062,17 +1304,67 @@ section{
    }
 }
 
+@media(max-width:1100px){
+   .site-preferences{
+    gap: .4rem;
+   }
+
+   .preference-theme span{
+    display: none;
+   }
+}
+
 @media(max-width:450px){
     html{
     font-size: 50%;
    
 }
+    .header,
+    .header.active{
+        padding: 1.5rem 1rem;
+    }
+
+    .header .logo{
+        font-size: 2.2rem;
+    }
+
     .heading{
         font-size: 3rem;
     }
 
     .site-preferences select{
-        max-width: 9rem;
+        max-width: 8rem;
+    }
+
+    .site-preferences{
+        gap: .3rem;
+    }
+
+    .preference-theme,
+    .bouton-tuto{
+        padding: .4rem;
+    }
+
+    .bouton-tuto{
+        font-size: 1.2rem;
+    }
+
+    .tuto-overlay{
+        padding: 1rem;
+    }
+
+    .tuto-panneau{
+        padding: 2rem 1.6rem;
+        flex-basis: 100%;
+        width: 100%;
+        max-height: calc(100vh - 2rem);
+        max-height: calc(100dvh - 2rem);
+    }
+
+    .tuto-actions button{
+        flex: 1 1 50%;
+        min-width: 0;
+        padding: .7rem 1rem;
     }
 
     .preference-theme span{
@@ -1087,6 +1379,17 @@ section{
     .fonction .box-conteneur .box img {
         display: block;       /* 1. Change le comportement en bloc complet */
         margin: 0 auto 1rem;  /* 2. Centre horizontalement et ajoute de l'espace en bas */
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .tuto-overlay,
+    .tuto-panneau{
+        transition: none;
+    }
+
+    .tuto-cible{
+        animation: none;
     }
 }
 
