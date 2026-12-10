@@ -664,6 +664,10 @@ function initialiserDemandesDevis() {
     const cartesVoitures = document.querySelectorAll(
         '.vehicules-slider .swiper-slide.box, .featured-slider .swiper-slide.box'
     );
+    if (cartesVoitures.length === 0) {
+        return;
+    }
+
     cartesVoitures.forEach(carte => {
         if (carte.querySelector('[data-demande-devis]')) {
             return;
