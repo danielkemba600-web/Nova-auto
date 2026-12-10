@@ -255,52 +255,12 @@ const traductionsSite = {
     }
 };
 
-const textesPaiement = {
-    en: {
-        'Payer (démo)': 'Pay (demo)', 'Paiement de démonstration': 'Demo payment',
-        'Choisissez un moyen de paiement pour': 'Choose a payment method for',
-        'Mode de paiement': 'Payment method', 'Carte bancaire (démo)': 'Bank card (demo)',
-        'Mobile Money (démo)': 'Mobile Money (demo)', 'PayPal (démo)': 'PayPal (demo)',
-        'Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.': 'Demo only: no real payment will be made and no banking details will be requested.',
-        'Simuler le paiement': 'Simulate payment', 'Fermer': 'Close',
-        'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.': 'Demo payment successful: no real transaction took place.'
-    },
-    es: {
-        'Payer (démo)': 'Pagar (demo)', 'Paiement de démonstration': 'Pago de demostración',
-        'Choisissez un moyen de paiement pour': 'Elige un método de pago para',
-        'Mode de paiement': 'Método de pago', 'Carte bancaire (démo)': 'Tarjeta bancaria (demo)',
-        'Mobile Money (démo)': 'Dinero móvil (demo)', 'PayPal (démo)': 'PayPal (demo)',
-        'Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.': 'Solo demostración: no se realizará ningún pago ni se solicitarán datos bancarios.',
-        'Simuler le paiement': 'Simular el pago', 'Fermer': 'Cerrar',
-        'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.': 'Pago simulado correcto: no se realizó ninguna transacción real.'
-    },
-    ln: {
-        'Payer (démo)': 'Futa (ndakisa)', 'Paiement de démonstration': 'Kofuta ya ndakisa',
-        'Choisissez un moyen de paiement pour': 'Pona lolenge ya kofuta mpo na',
-        'Mode de paiement': 'Lolenge ya kofuta', 'Carte bancaire (démo)': 'Karita (ndakisa)',
-        'Mobile Money (démo)': 'Mobile Money (ndakisa)', 'PayPal (démo)': 'PayPal (ndakisa)',
-        'Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.': 'Ndakisa kaka: mbongo ya solo ekofutama te mpe bakosenga yo te makambo ya banki.',
-        'Simuler le paiement': 'Meka kofuta', 'Fermer': 'Kanga',
-        'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.': 'Kofuta ya ndakisa elongi; mbongo ya solo efutami te.'
-    },
-    sw: {
-        'Payer (démo)': 'Lipa (onyesho)', 'Paiement de démonstration': 'Malipo ya majaribio',
-        'Choisissez un moyen de paiement pour': 'Chagua njia ya malipo kwa',
-        'Mode de paiement': 'Njia ya malipo', 'Carte bancaire (démo)': 'Kadi ya benki (onyesho)',
-        'Mobile Money (démo)': 'Mobile Money (onyesho)', 'PayPal (démo)': 'PayPal (onyesho)',
-        'Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.': 'Onyesho tu: hakuna malipo halisi yatakayofanyika na hakuna taarifa za benki zitakazoombwa.',
-        'Simuler le paiement': 'Jaribu malipo', 'Fermer': 'Funga',
-        'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.': 'Malipo ya majaribio yamefaulu: hakuna muamala halisi uliofanyika.'
-    },
-    ar: {
-        'Payer (démo)': 'ادفع (تجريبي)', 'Paiement de démonstration': 'دفع تجريبي',
-        'Choisissez un moyen de paiement pour': 'اختر وسيلة الدفع لـ',
-        'Mode de paiement': 'طريقة الدفع', 'Carte bancaire (démo)': 'بطاقة مصرفية (تجريبي)',
-        'Mobile Money (démo)': 'موبايل موني (تجريبي)', 'PayPal (démo)': 'باي بال (تجريبي)',
-        'Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.': 'عرض تجريبي فقط: لن يتم تحصيل أي مبلغ ولن تُطلب بيانات مصرفية.',
-        'Simuler le paiement': 'محاكاة الدفع', 'Fermer': 'إغلاق',
-        'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.': 'نجحت المحاكاة: لم تتم أي معاملة مالية حقيقية.'
-    }
+const textesDevis = {
+    en: {'Demander un devis': 'Request a quote'},
+    es: {'Demander un devis': 'Solicitar un presupuesto'},
+    ln: {'Demander un devis': 'Senga motuya'},
+    sw: {'Demander un devis': 'Omba bei'},
+    ar: {'Demander un devis': 'اطلب عرض سعر'}
 };
 
 const nomsLangues = {
@@ -337,7 +297,7 @@ function traduirePage(langue) {
     langueActuelle = langue;
     const dictionnaire = {
         ...(traductionsSite[langue] || {}),
-        ...(textesPaiement[langue] || {})
+        ...(textesDevis[langue] || {})
     };
     document.documentElement.lang = langue;
     document.documentElement.dir = langue === 'ar' ? 'rtl' : 'ltr';
@@ -700,93 +660,35 @@ var swiper = new Swiper (".review-slider", {
     },
 })
 
-function initialiserPaiementDemo() {
+function initialiserDemandesDevis() {
     const cartesVoitures = document.querySelectorAll(
         '.vehicules-slider .swiper-slide.box, .featured-slider .swiper-slide.box'
     );
     cartesVoitures.forEach(carte => {
-        if (carte.querySelector('[data-paiement-demo]')) {
+        if (carte.querySelector('[data-demande-devis]')) {
             return;
         }
 
-        const boutonPaiement = document.createElement('button');
-        boutonPaiement.type = 'button';
-        boutonPaiement.className = 'boutton bouton-paiement-demo';
-        boutonPaiement.dataset.paiementDemo = 'true';
-        boutonPaiement.textContent = 'Payer (démo)';
+        const nom = carte.querySelector('h3')?.textContent.trim() || 'un véhicule';
+        const prix = carte.querySelector('.price')?.textContent.trim();
+        const message = `Bonjour Nova Auto, je souhaite obtenir un devis pour ${nom}${prix ? ` au prix affiché de ${prix}` : ''}. Merci.`;
+        const lienDevis = document.createElement('a');
+        lienDevis.className = 'boutton bouton-demande-devis';
+        lienDevis.dataset.demandeDevis = 'true';
+        lienDevis.href = `https://wa.me/243980019343?text=${encodeURIComponent(message)}`;
+        lienDevis.target = '_blank';
+        lienDevis.rel = 'noopener noreferrer';
+        lienDevis.textContent = 'Demander un devis';
 
         const boutonDecouvrir = carte.querySelector('a.boutton');
         if (boutonDecouvrir) {
-            boutonDecouvrir.insertAdjacentElement('afterend', boutonPaiement);
+            boutonDecouvrir.insertAdjacentElement('afterend', lienDevis);
         } else {
-            carte.appendChild(boutonPaiement);
+            carte.appendChild(lienDevis);
         }
     });
 
-    if (cartesVoitures.length === 0) {
-        return;
-    }
-
-    const modale = document.createElement('div');
-    modale.className = 'paiement-demo';
-    modale.hidden = true;
-    modale.setAttribute('aria-hidden', 'true');
-    modale.innerHTML = `
-        <section class="paiement-demo-dialog" role="dialog" aria-modal="true" aria-labelledby="titre-paiement-demo">
-            <button type="button" class="paiement-demo-fermer" aria-label="Fermer">&times;</button>
-            <h2 id="titre-paiement-demo">Paiement de démonstration</h2>
-            <p class="paiement-demo-article"></p>
-            <label for="moyen-paiement-demo">Mode de paiement</label>
-            <select id="moyen-paiement-demo">
-                <option>Carte bancaire (démo)</option>
-                <option>Mobile Money (démo)</option>
-                <option>PayPal (démo)</option>
-            </select>
-            <p class="paiement-demo-avertissement">Démonstration uniquement : aucun paiement réel ne sera effectué et aucune donnée bancaire ne sera demandée.</p>
-            <p class="paiement-demo-resultat" role="status" aria-live="polite"></p>
-            <button type="button" class="boutton paiement-demo-valider">Simuler le paiement</button>
-        </section>`;
-    document.body.appendChild(modale);
     traduirePage(langueActuelle);
-
-    const fermer = () => {
-        modale.classList.remove('active');
-        modale.hidden = true;
-        modale.setAttribute('aria-hidden', 'true');
-    };
-
-    document.querySelectorAll('[data-paiement-demo]').forEach(bouton => {
-        bouton.addEventListener('click', () => {
-            const carte = bouton.closest('.swiper-slide');
-            const nom = carte.querySelector('h3');
-            const prix = carte.querySelector('.price');
-            modale.querySelector('.paiement-demo-article').textContent =
-                `${nom ? nom.textContent.trim() : ''} — ${prix ? prix.textContent.trim() : ''}`;
-            modale.querySelector('.paiement-demo-resultat').textContent = '';
-            modale.hidden = false;
-            modale.setAttribute('aria-hidden', 'false');
-            modale.classList.add('active');
-            modale.querySelector('.paiement-demo-fermer').focus();
-        });
-    });
-
-    modale.querySelector('.paiement-demo-fermer').addEventListener('click', fermer);
-    modale.addEventListener('click', event => {
-        if (event.target === modale) {
-            fermer();
-        }
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !modale.hidden) {
-            fermer();
-        }
-    });
-    modale.querySelector('.paiement-demo-valider').addEventListener('click', () => {
-        const dictionnaire = textesPaiement[langueActuelle] || {};
-        modale.querySelector('.paiement-demo-resultat').textContent =
-            dictionnaire['Paiement simulé réussi : aucune transaction réelle n’a été effectuée.'] ||
-            'Paiement simulé réussi : aucune transaction réelle n’a été effectuée.';
-    });
 
     if (vehiculesSwiper) {
         vehiculesSwiper.update();
@@ -798,4 +700,4 @@ function initialiserPaiementDemo() {
     });
 }
 
-initialiserPaiementDemo();
+initialiserDemandesDevis();
