@@ -756,6 +756,10 @@ body.dark-mode .newsletter p{
     margin-bottom: 1rem;
 }
 
+.review .review-slider img.caleb-photo{
+    object-position: center 20%;
+}
+
 .review .review-slider .box .contenus p{
     font-size: 1.4rem;
     color: var(--light-color);
